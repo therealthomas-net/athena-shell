@@ -1,6 +1,12 @@
 # Athena Shell
 This is a hyprland shell I am making using quickshell for my personal setup.
 
+### Default Keybinds
+- TBD
+
+### How To Install 
+- TBD
+
 ### Personal Requirements
 - Island Based
 - Works Mostly off keybinds
@@ -75,7 +81,3 @@ This is a hyprland shell I am making using quickshell for my personal setup.
         - [ ] logout default 5 mintutes
         - [ ] screen shutoff default 15 mintutes
         - [ ] system sleep default 30 miunutes
-
-
-### Default Keybinds
-- TBD
