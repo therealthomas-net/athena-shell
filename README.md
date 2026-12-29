@@ -24,7 +24,7 @@ This is a hyprland shell I am making using quickshell for my personal setup.
     - [ ] Main
         - [x] workspace selection and preview
         - [x] time
-        - [ ] wifi
+        - [x] wifi
         - [ ] battery
     - [ ] Media Controller
         - [ ] song cover
@@ -61,11 +61,11 @@ This is a hyprland shell I am making using quickshell for my personal setup.
         - [ ] Shutdown
         - [ ] Exit Desktop Environment
     - [ ] Application Launcher
-        - [ ] shows all applications when first Launched
-        - [ ] typing in search will filter results based on text
+        - [x] shows all applications when first Launched
+        - [x] typing in search will filter results based on text
         - [ ] amount of shown results are Configurable
         - [ ] sorting of shown results are configurable
-        - [ ] the menu is scrollable to see all results
+        - [x] the menu is scrollable to see all results
     - [ ] Pomodoro Timer
         - [ ] Time with progress bar around it 
         - [ ] Start and Stop buttons
