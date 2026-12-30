@@ -22,11 +22,11 @@ This is a hyprland shell I am making using quickshell for my personal setup.
 - [x] Split sections of code into sorted files to make it easier to read
 - [ ] Islands
     - [x] Main
-        ~~- [x] workspace selection and preview~~
+        - [x] ~~workspace selection and preview~~
         - [x] time
         - [x] date
-        ~~- [x] wifi~~
-        ~~- [ ] battery~~
+        - [x] ~~wifi~~
+        - [ ] ~~battery~~
     - [ ] Media Controller
         - [ ] song cover
         - [ ] source -> clicking focuses the playing source
