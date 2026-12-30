@@ -19,13 +19,14 @@ This is a hyprland shell I am making using quickshell for my personal setup.
     - [ ] auto-hide on workspaces that has a window open that matches or exceeds desktop vertical resolution
     - [ ] keybind option
     - [ ] toggle autohide and keybind options inside config
-- [ ] Split sections of code into sorted files to make it easier to read
+- [x] Split sections of code into sorted files to make it easier to read
 - [ ] Islands
-    - [ ] Main
-        - [x] workspace selection and preview
+    - [x] Main
+        ~~- [x] workspace selection and preview~~
         - [x] time
-        - [x] wifi
-        - [ ] battery
+        - [x] date
+        ~~- [x] wifi~~
+        ~~- [ ] battery~~
     - [ ] Media Controller
         - [ ] song cover
         - [ ] source -> clicking focuses the playing source
@@ -63,8 +64,8 @@ This is a hyprland shell I am making using quickshell for my personal setup.
     - [ ] Application Launcher
         - [x] shows all applications when first Launched
         - [x] typing in search will filter results based on text
-        - [ ] amount of shown results are Configurable
-        - [ ] sorting of shown results are configurable
+        - [?] amount of shown results are Configurable
+        - [?] sorting of shown results are configurable
         - [x] the menu is scrollable to see all results
     - [ ] Pomodoro Timer
         - [ ] Time with progress bar around it 
