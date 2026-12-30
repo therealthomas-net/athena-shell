@@ -1,143 +1,125 @@
 import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
 import QtQuick
-import QtQuick.Layouts
-
-import Quickshell.Services.UPower
-import Quickshell.Hyprland
-import Quickshell.Networking
 
 import "modules"
 
 PanelWindow {
-  id: barBase
+  id: shellPanel
   anchors.top: true
   margins.top: 8
-  implicitWidth: barContent.implicitWidth
-  implicitHeight: barContent.implicitHeight
-  color: "transparent"
 
-  Launcher { }
+  // Resize container to fit content
+  implicitWidth: shell.activeMenu === "bar"
+    ? shellBar.implicitWidth
+    : shell.activeMenu === "closed"
+      ? 0
+      : menuLoader.implicitWidth
 
-  Rectangle {
-    id: barContent
-    implicitWidth: barLayout.implicitWidth + 30
-    implicitHeight: barLayout.implicitHeight + 16
-    anchors.fill: parent
-    color: "#040407" // background color
-    radius: 20
+  implicitHeight: shell.activeMenu === "bar"
+    ? shellBar.implicitHeight
+    : shell.activeMenu === "closed"
+      ? 0
+      : menuLoader.implicitHeight
 
-    RowLayout {
-      id: barLayout
-      anchors.centerIn: parent
-      spacing: 15 // spacing between bar content
+  // Animate Width and Height Change
+  Behavior on implicitWidth {
+    NumberAnimation {
+      duration: 220
+      easing.type: Easing.OutCubic
+    }
+  }
 
-      // content: (workspaces, time, internet, power)
-      RowLayout {
-        id: barWorkspaceRow
-        spacing: 4 // spacing between indicators
-
-        Repeater {
-          model: 5 // number of workspace indicators
-
-          delegate: Rectangle {
-            id: workspaceIndicator
-            required property int index
-            readonly property int workspaceId: index + 1
-            readonly property bool active:
-              Hyprland.focusedWorkspace?.id === workspaceId
-            
-            implicitHeight: 18 // max height of workspace indicator (stops bar height jitter)
-            implicitWidth: 6 // max width of workspace indicator
-            color: "transparent"
-
-            Rectangle {
-              // id: workspaceIndicatorShape
-              anchors.centerIn: parent
-              width: parent.width
-              height: workspaceIndicator.active ? 18 : 10 // switchs size for selected indicator
-              radius: 2
-              color: workspaceIndicator.active ? "#45C3EB" : "#365B7D" // switchs color for selected indicator
-              
-              // Indicator Switch Animation
-              Behavior on height {
-                NumberAnimation { duration: 180 }
-              }
-              Behavior on color {
-                ColorAnimation { duration: 180 }
-              }
-            }
-
-            // Workspace switch click event
-            MouseArea {
-              anchors.fill: parent
-              onClicked: {
-                if (Hyprland.usingLua)
-                  Hyprland.dispatch("hl.dsp.focus({ workspace = '" + parent.workspaceId + "' })")
-                else
-                  Hyprland.dispatch("workspace " + parent.workspaceId)
-              }
-            }
-          }
-        }
-      }
-
-      // Simple Clock
-      Text { 
-        text: Qt.formatDateTime(clock.date, "hh:mm a")
-        color: "#C3E2EC" // Text Color
-      }
-
-      // Network Status
-      Text {
-        font.family: "JetBrainsMono Nerd Font"
-        color: "#45C3EB" // Active Icon Color
-        
-        property var currentNetDevice: {
-          // Gets active network device if connected otherwise return null
-          for (const netDevice of Networking.devices.values) {
-            if (netDevice.connected)
-              return netDevice
-          }
-          return null
-        }
-
-        text: {
-          if (!currentNetDevice) {
-            return "󰤮 " // Disconnected icon
-          } else if (currentNetDevice.type === DeviceType.Wired) {
-            return "󰈀 " // Wired Connection icon
-          } else if (currentNetDevice.type === DeviceType.Wifi) {
-            const currentNet = currentNetDevice.networks.values.find(n => n.connected)
-            const currentNetStrength = currentNet?.signalStrength ?? 0
-
-            if (currentNetStrength < 0.25) {
-              return "󰤟 " // Low Connection icon
-            } else if (currentNetStrength < 0.5) {
-              return "󰤢 " // Low Mid Connection Icon
-            } else if (currentNetStrength < 0.75) {
-              return "󰤥 " // High Mid Connection Icon
-            } else {
-              return "󰤨 " // Full Connection Icon
-            }
-          } else {
-            return "󰤫 " // Fallback Connection  
-          }
-        }
-      }
-
-      // Battery Display but only if device has a battery
-      Text {
-        property real bat: UPower.displayDevice.percentage
-        
-        text: Math.round(bat * 100) + "%"
-        visible: isFinite(bat) && bat > 0
-        color: "#C3E2EC"
-      } 
+  Behavior on implicitHeight {
+    NumberAnimation {
+      duration: 220
+      easing.type: Easing.OutCubic
     }
   }
   
-  SystemClock {
-    id: clock
-    precision: SystemClock.Minutes
+  // Remove container background
+  color: "transparent"
+
+  // Make page content change to fit bar only
+  exclusionMode: ExclusionMode.Normal
+  exclusiveZone: shellBar.implicitHeight + 8
+
+  // Make sure that every other window overlays windows and
+  // app launcher takes focus of keyboard when open
+  WlrLayershell.layer: shell.activeMenu === "bar" || shell.activeMenu === "closed"
+    ? WlrLayer.Top
+    : WlrLayer.Overlay
+
+  WlrLayershell.keyboardFocus: shell.activeMenu === "appLauncher"
+    ? WlrKeyboardFocus.Exclusive
+    : WlrKeyboardFocus.None
+
+  // Sub-Container for non-default pages
+  Item {
+    id: shell
+    anchors.fill: parent
+    property string activeMenu: "bar"
+    
+    // Loads modules/Bar
+    Bar {
+      id: shellBar
+      anchors.top: parent.top
+      visible: shell.activeMenu === "bar"
+    }
+
+    // Helps with loading non default pages and keeping menu size consistency and helps with system resources
+    Loader {
+      id: menuLoader
+      anchors.top: parent.top
+
+      sourceComponent: {
+        switch (shell.activeMenu) {
+          case "appLauncher":
+            return launcherPage // refers to the component listed below
+          default:
+            return null
+        }
+      }
+
+      // Runs when a component of menuLoader is loaded
+      onLoaded: {
+        if (shell.activeMenu === "appLauncher")
+          Qt.callLater(item.resetSearch) // calls after it fully loads window
+      }
+    }
+    
+    // Allows a response from a page that is open in the menuLoader
+    Connections {
+      target: menuLoader.item
+
+      function onCloseRequested(): void {
+        shell.activeMenu = "bar"
+      }
+    }
+  }
+  
+  // Pages that the menuLoader can Open
+  Component {
+    id: launcherPage
+    Launcher { }
+  }
+  
+  // Action Handler allows the menu to open or close from other configs such as hyprload keybinds
+  IpcHandler {
+    target: "athenaShell"
+
+    // set visiblity of all pages to false (unused at the moment)
+    function closeAll(): void {
+      shell.activeMenu = "closed"
+    }
+
+    // toggles between bar and appLauncher
+    function toggleLauncher(): void {
+      shell.activeMenu = shell.activeMenu === "appLauncher"
+        ? "bar"
+        : "appLauncher"
+    }
   }
 }
+

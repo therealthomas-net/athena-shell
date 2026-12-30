@@ -5,43 +5,31 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
 
-PanelWindow {
+Item {
   id: appLauncher
-  visible: false
   implicitWidth: 500
   implicitHeight: 420
-  anchors.top: true
-  margins.top: 8
-  color: "transparent"
-  exclusionMode: ExclusionMode.Ignore
 
+  // The signal allowing the visibility to be changed within the shell.qml
+  signal closeRequested()
+
+  // Gets a list of applications on your pc from ~/.local/share/applications and /usr/local/share/applications
+  // this also sorts alphabetically based on contents of search bar
   property var appList: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(appSearch.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
-
-  WlrLayershell.layer: WlrLayer.Overlay
-  WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
   function launchApp(app) {
     app.execute()
-    appLauncher.visible = false
+    closeRequested() 
   }
 
-  onVisibleChanged: {
-    if (visible) {
-      appSearch.text = ""
-      appListView.currentIndex = 0
-      appSearch.forceActiveFocus()
-    }
-  }
-
-  IpcHandler {
-    target: "appLauncher"
-    function toggleWindow(): void { appLauncher.visible = !appLauncher.visible }
+  function resetSearch() {
+    appSearch.forceActiveFocus()
   }
 
   Rectangle {
     anchors.fill: parent
     radius: 20
-    color: "#040407" // background color
+    color: "#040407"
     
     TextField {
       id: appSearch
@@ -66,7 +54,7 @@ PanelWindow {
       onTextChanged: appListView.currentIndex = 0
       Keys.onDownPressed: appListView.incrementCurrentIndex()
       Keys.onUpPressed: appListView.decrementCurrentIndex()
-      Keys.onEscapePressed: appLauncher.visible = false
+      Keys.onEscapePressed: appLauncher.closeRequested()
       onAccepted: if (appLauncher.appList.length > 0) appLauncher.launchApp(appLauncher.appList[appListView.currentIndex])
     }
 
@@ -100,13 +88,22 @@ PanelWindow {
 
           IconImage {
             implicitSize: 28
-            source: Quickshell.iconPath(modelData.icon, "application-x-executable")
-          }
+            
+            source: {
+              const icon = modelData.icon
+                ? Quickshell.iconPath(modelData.icon, true)
+                : ""
+
+              return icon !== ""
+                ? icon
+                : Qt.resolvedUrl("../assets/icons/fallbackAppIcon.svg")
+              }       
+            }
 
           Text {
             anchors.verticalCenter: parent.verticalCenter
             text: modelData.name
-            color: "#C3E2EC"
+            color: "#ffffff"
             font.pixelSize: 15
           }
         }
