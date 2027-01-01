@@ -1,14 +1,6 @@
 import Quickshell
 import QtQuick
 
-//PanelWindow {
-//  id: barBase
-//  anchors.top: true
-//  margins.top: 8
-//  implicitHeight: barContent.implicitHeight
-//  implicitWidth: barContent.implicitWidth
-//  color: "transparent"
-
 Rectangle {
   id: barContent
   implicitHeight: barDisplay.implicitHeight + 16
@@ -21,6 +13,8 @@ Rectangle {
     id: barDisplay
     anchors.centerIn: parent
     color: "white"
+    font.family: "Iosevka Nerd Font"
+    font.pixelSize: 13
 
     text: Qt.formatDateTime(clock.date, "hh:mm ap • ddd MMM dd")
 
@@ -30,4 +24,3 @@ Rectangle {
     }
   }
 }
-//}

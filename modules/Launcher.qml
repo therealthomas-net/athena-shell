@@ -43,7 +43,9 @@ Item {
       placeholderText: "Search Apps..."
       placeholderTextColor: "#C3E2EC"
       color: "#C3E2EC"
-      font.pixelSize: 12
+      font.family: "Iosevka Nerd Font"
+      font.pixelSize: 14
+
       background: Rectangle {
         radius: 8
         color: "#161721"
@@ -104,7 +106,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             text: modelData.name
             color: "#ffffff"
-            font.pixelSize: 15
+            font.family: "Iosevka Nerd Font"
+            font.pixelSize: 14
           }
         }
 

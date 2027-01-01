@@ -5,7 +5,8 @@ This is a hyprland shell I am making using quickshell for my personal setup.
 - TBD
 
 ### How To Install 
-- TBD
+- Prerequsites
+    - sudo pacman -S quickshell ttf-iosevka-nerd ttf-material-symbols-variable
 
 ### Personal Requirements
 - Island Based

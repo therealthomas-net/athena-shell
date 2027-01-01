@@ -11,39 +11,33 @@ PanelWindow {
   margins.top: 8
 
   // Resize container to fit content
-  implicitWidth: shell.activeMenu === "bar"
-    ? shellBar.implicitWidth
-    : shell.activeMenu === "closed"
-      ? 0
-      : menuLoader.implicitWidth
+  function menuSize(barSize, menuSize) {
+    if (shell.activeMenu === "closed") {
+      return 0
+    } else if (shell.activeMenu === "bar") {
+      return barSize
+    } else {
+      return menuSize
+    }
+  }
 
-  implicitHeight: shell.activeMenu === "bar"
-    ? shellBar.implicitHeight
-    : shell.activeMenu === "closed"
-      ? 0
-      : menuLoader.implicitHeight
-
+  implicitWidth: menuSize(shellBar.implicitWidth, menuLoader.implicitWidth)
+  implicitHeight: menuSize(shellBar.implicitHeight, menuLoader.implicitHeight)
+  
   // Animate Width and Height Change
   Behavior on implicitWidth {
     NumberAnimation {
-      duration: 220
+      duration: 200
       easing.type: Easing.OutCubic
     }
   }
 
-  Behavior on implicitHeight {
-    NumberAnimation {
-      duration: 220
-      easing.type: Easing.OutCubic
-    }
-  }
-  
   // Remove container background
   color: "transparent"
 
   // Make page content change to fit bar only
   exclusionMode: ExclusionMode.Normal
-  exclusiveZone: shellBar.implicitHeight + 8
+  exclusiveZone: shellBar.implicitHeight
 
   // Make sure that every other window overlays windows and
   // app launcher takes focus of keyboard when open
