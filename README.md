@@ -11,9 +11,10 @@ This is a hyprland shell I am making using quickshell for my personal setup.
     - Super + Space -> Toggle App Launcher
 
 ### How To Install 
-- Prerequsites
-    - Run `sudo pacman -S quickshell ttf-iosevka-nerd ttf-material-symbols-variable`
-    - Add `hl.bind(vars.mainMod .. " + SPACE", hl.dsp.exec_cmd("qs -p ~/.config/quickshell/athena-shell/ ipc call athenaShell toggleLauncher"))` to your hyprland configuration
+- Run `sudo pacman -S quickshell ttf-iosevka-nerd ttf-material-symbols-variableRun` to install required software and fonts
+- Add `hl.bind(vars.mainMod .. " + SPACE", hl.dsp.exec_cmd("qs -p ~/.config/quickshell/athena-shell/ ipc call athenaShell toggleLauncher"))` to your hyprland configuration
+- Run `git clone https://github.com/therealthomas-net/athena-shell.git ~/.config/quickshell/athena-shell/`
+- Add `hl.exec_cmd("qs -c athena-shell")` to your hyprland config in the `hl.on("hyprland.start", function ()` function
 
 ### Personal Requirements
 - Island Based
