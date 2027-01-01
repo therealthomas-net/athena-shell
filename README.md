@@ -2,11 +2,18 @@
 This is a hyprland shell I am making using quickshell for my personal setup.
 
 ### Default Keybinds
-- TBD
+- Application Launcher
+    - Escape -> Close Launcher
+    - Enter or Left Mouse Click -> Open Application
+    - Up Arrow or Mouse Wheel Up -> Navigate Up
+    - Down Arrow or Mouse Wheel Down -> Nagivate Down
+- Global
+    - Super + Space -> Toggle App Launcher
 
 ### How To Install 
 - Prerequsites
-    - sudo pacman -S quickshell ttf-iosevka-nerd ttf-material-symbols-variable
+    - Run `sudo pacman -S quickshell ttf-iosevka-nerd ttf-material-symbols-variable`
+    - Add `hl.bind(vars.mainMod .. " + SPACE", hl.dsp.exec_cmd("qs -p ~/.config/quickshell/athena-shell/ ipc call athenaShell toggleLauncher"))` to your hyprland configuration
 
 ### Personal Requirements
 - Island Based
